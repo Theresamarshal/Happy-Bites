@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipient Profile - Happy Bites</title>
+    <style>
+        body {
+            font-family: Garamond;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        .header {
+            background-color: purple;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-size: 1.5rem;
+        }
+        .container {
+            max-width: 600px;
+            margin: 20px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        .profile-pic {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: #ddd;
+            display: block;
+            margin: 0 auto 15px;
+            object-fit: cover;
+        }
+        h2 {
+            color: purple;
+        }
+        .info {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+        .info p {
+            font-size: 1.1rem;
+            margin: 5px 0;
+        }
+        .profile-pic-input {
+            display: block;
+            margin: 10px auto;
+        }
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        .nav-buttons a {
+            display: inline-block;
+            padding: 10px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            text-align: center;
+            color: white;
+            font-weight: bold;
+        }
+        .back-btn {
+            background-color: purple;
+        }
+        .logout-btn {
+            background-color: purple;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">Profile</div>
+    <div class="container">
+        <form id="profileForm" enctype="multipart/form-data">
+            <label for="profilePic">
+                <img id="profileImage" src="{{ url_for('static', filename='profile_pics/' + recipient.profile_pic) }}" class="profile-pic" alt="Profile Picture">
+            </label>
+            <input type="file" id="profilePic" name="profile_pic" class="profile-pic-input" accept="image/*">
+
+            <h2 id="recipientName">{{ recipient.name }}</h2>
+            <div class="info">
+                <p><strong>Category:</strong> <span id="recipientCategory">{{ recipient.category }}</span></p>
+                <p><strong>Contact:</strong> <span id="recipientPhone">{{ recipient.phone }}</span></p>
+                <p><strong>Email:</strong> <span id="recipientEmail">{{ recipient.email }}</span></p>
+            </div>
+
+            <div class="nav-buttons">
+                <a href="/recipient/dashboard" class="back-btn">Back to Dashboard</a>
+                <a href="/logout" class="logout-btn">Logout</a>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // Profile picture upload handling
+        document.getElementById('profilePic').addEventListener('change', async (e) => {
+            const formData = new FormData(document.getElementById('profileForm'));
+            
+            try {
+                const response = await fetch('/upload_recipient_profile', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                if (response.ok) {
+                    const reader = new FileReader();
+                    reader.onload = () => {
+                        document.getElementById('profileImage').src = reader.result;
+                    };
+                    reader.readAsDataURL(e.target.files[0]);
+                }
+            } catch (error) {
+                console.error('Upload failed:', error);
+            }
+        });
+
+        // Debug: Verify contact info is being received
+        console.log("Contact Information:", {
+            phone: "{{ recipient.phone }}",
+            rawPhone: "{{ recipient.phone|tojson|safe }}"
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!-- templates/match.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Match Page</title>
+    <!-- Add your CSS links here -->
+</head>
+<body>
+    <h1>Matched Donations and Requests</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>Donor Name</th>
+                <th>Recipient Name</th>
+                <th>Status</th>
+                <th>Matched On</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for match in matches %}
+            <tr>
+                <td>{{ match.donor.name }}</td>
+                <td>{{ match.recipient.name }}</td>
+                <td>{{ match.status }}</td>
+                <td>{{ match.created_at.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

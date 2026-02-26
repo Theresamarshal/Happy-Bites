@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Panel</title>
+    <style>
+        .card { border: 1px solid #ddd; padding: 15px; margin: 10px; display: inline-block; }
+        .card h3 { margin-top: 0; }
+    </style>
+</head>
+<body>
+    <h1>Food Platform Admin</h1>
+    
+    <div class="card">
+        <h3>Donors</h3>
+        <p>Total: {{ counts.donors }}</p>
+        <a href="{{ url_for('admin_donors') }}">View All</a>
+    </div>
+
+    <div class="card">
+        <h3>Recipients</h3>
+        <p>Total: {{ counts.recipients }}</p>
+        <a href="{{ url_for('admin_recipients') }}">View All</a>
+    </div>
+
+    <div class="card">
+        <h3>Volunteers</h3>
+        <p>Total: {{ counts.volunteers }}</p>
+        <a href="{{ url_for('admin_volunteers') }}">View All</a>
+    </div>
+
+    <div class="card">
+        <h3>Donations</h3>
+        <p>Total: {{ counts.donations }}</p>
+        <a href="{{ url_for('admin_donations') }}">View All</a>
+    </div>
+
+    <div class="card">
+        <h3>Requests</h3>
+        <p>Total: {{ counts.requests }}</p>
+        <a href="{{ url_for('admin_requests') }}">View All</a>
+    </div>
+</body>
+</html>

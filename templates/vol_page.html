@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Volunteer Inspiration</title>
+    <style>
+        body {
+            font-family: Garamond;
+            text-align: center;
+            background-color: #f8f8f8;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            width: 50%;
+            margin: 50px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #6a0dad;
+        }
+        .quote {
+            font-style: italic;
+            color: #e67e22;
+            font-size: 18px;
+            margin: 20px 0;
+        }
+        .image-container img {
+            width: 100%;
+            border-radius: 10px;
+        }
+        .buttons {
+            margin-top: 20px;
+        }
+        .buttons a {
+            display: inline-block;
+            background-color: #6a0dad;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            margin: 10px;
+            cursor: pointer;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+        .buttons button:hover {
+            background-color: #6a0dad;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Be the Change</h1>
+        <p class="quote">"The best way to find yourself is to lose yourself in the service of others." – Mahatma Gandhi</p>
+        <div class="image-container">
+            <img src="{{ url_for('static', filename='images/pic3.jpg') }}" alt="Volunteer Image">
+        </div>
+        <div class="buttons">
+            <a href="{{ url_for('volunteerlogin') }}">Login</a>
+            <a href="{{ url_for('volunteersignup') }}">Sign Up</a>
+        </div>
+    </div>
+</body>
+</html>
+

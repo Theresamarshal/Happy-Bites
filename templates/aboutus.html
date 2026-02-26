@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Happy Bites</title>
+    <style>
+        body {
+            font-family: Garamond, serif;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f8f8;
+        }
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 50px;
+            background-color: white;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        nav a {
+            margin: 0 15px;
+            text-decoration: none;
+            color: black;
+            font-weight: bold;
+        }
+        .container {
+            max-width: 900px;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+        h1 {
+            font-size: 2.5rem;
+            color: purple;
+	
+        }
+        p {
+            font-size: 1.2rem;
+            color: #444;
+            line-height: 1.6;
+		text-align:left;
+        }
+        .buttons {
+            margin-top: 20px;
+        }
+        .buttons a {
+            text-decoration: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            display: inline-block;
+            margin: 10px;
+        }
+        .btn-primary {
+            background-color: purple;
+            color: white;
+            font-weight: bold;
+        }
+        .btn-secondary {
+            border: 2px solid purple;
+            color: purple;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Happy Bites</h1>
+<p style="font-size: 1.2rem; color: purple; font-style: italic;text-align:left; margin-top: -2px;">Sharing Food, Spreading Smiles!</p>
+
+  
+</header>
+
+<section class="container">
+    <h1>Our Commitment to Sustainability</h1>
+    <p>Happy Bites was founded in 2025 with a clear mission: to reduce food waste while supporting those in need. Our core values include Sustainability, Community Engagement, Transparency, Collaboration, and Compassion.</p>
+    
+    <p>We believe that by fostering a collaborative environment, we can create a sustainable community that alleviates hunger. Our history reflects our growth from a small initiative to a dynamic platform connecting donors, recipients, and volunteers across multiple regions, all dedicated to making a positive impact.</p>
+
+    <div class="buttons">
+        <a href="{{ url_for('home') }}" class="btn-primary">Back </a>
+      </div>
+</section>
+
+</body>
+</html>

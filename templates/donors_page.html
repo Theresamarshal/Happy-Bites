@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donate - Happy Bites</title>
+    <style>
+        body {
+            font-family: Garamond, serif;
+            text-align: center;
+            padding: 0;
+            margin: 0;
+        }
+        .container {
+            max-width: 90%;
+            margin: auto;
+            padding: 20px;
+        }
+        .donate-img {
+            width: 100vw;
+            height: 50vh;
+            object-fit: cover;
+            display: block;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 20px;
+            margin: 15px;
+            text-decoration: none;
+            font-size: 1.2rem;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        .btn-primary {
+            background-color: white;
+            border: 2px solid purple;
+            color: purple;
+        }
+        .btn-secondary {
+            border: 2px solid purple;
+            color: purple;
+        }
+        .btn-primary:hover, .btn-secondary:hover {
+            background-color: purple;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>The Power of Food Donation</h1>
+    <div class="container">
+        <p>Food donation is a powerful way to reduce waste and fight hunger. By donating your surplus food, you not only help those in need but also contribute to a more sustainable world. Join us in making a difference today!</p>
+    </div>
+
+    <img src="{{ url_for('static', filename='images/pic1.jpg') }}" alt="Food Donation" class="donate-img">
+
+    <div class="container">
+        <h2>Ready to Give?</h2>
+        <p>Sign up as a donor and start making an impact!</p>
+        <a href="/login_donor" class="btn btn-primary">Login</a>
+        <a href="{{ url_for('signup_donor') }}" class="btn btn-secondary">Sign Up</a>
+    </div>
+    
+        
+</body>
+</html>

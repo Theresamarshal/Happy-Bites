@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shortest Path Finder</title>
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+</head>
+<body>
+    <h2>Click on the map to select start & end points</h2>
+    <div id="map" style="height: 500px;"></div>
+    <button onclick="findShortestPath()">Find Path</button>
+    <p id="distance"></p>
+
+    <script>
+        var map = L.map('map').setView([9.9312, 76.2673], 12);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+    
+        var startMarker, endMarker, startLat, startLon, endLat, endLon;
+        var routeLayer;
+    
+        function onMapClick(e) {
+            if (!startMarker) {
+                startLat = e.latlng.lat;
+                startLon = e.latlng.lng;
+                startMarker = L.marker([startLat, startLon]).addTo(map).bindPopup("Start").openPopup();
+            } else if (!endMarker) {
+                endLat = e.latlng.lat;
+                endLon = e.latlng.lng;
+                endMarker = L.marker([endLat, endLon]).addTo(map).bindPopup("End").openPopup();
+            }
+        }
+        map.on('click', onMapClick);
+    
+        function findShortestPath() {
+            if (!startMarker || !endMarker) {
+                alert("Please select both start and end points.");
+                return;
+            }
+    
+            fetch('/shortest_path', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ start_lat: startLat, start_lon: startLon, end_lat: endLat, end_lon: endLon })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.error) {
+                    alert(data.error);
+                    return;
+                }
+    
+                // Display the shortest distance
+                document.getElementById("distance").innerHTML = "Shortest Distance: " + data.distance.toFixed(2) + " km";
+    
+                // Remove previous route if exists
+                if (routeLayer) {
+                    map.removeLayer(routeLayer);
+                }
+    
+                // Draw the route on the map
+                var pathCoordinates = data.path.map(coord => [coord.lat, coord.lon]);
+                routeLayer = L.polyline(pathCoordinates, { color: 'blue', weight: 5 }).addTo(map);
+            })
+            .catch(error => console.error('Error:', error));
+        }
+    </script>
+    
+</body>
+</html>

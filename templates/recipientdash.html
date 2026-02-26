@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Bites</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+    <style>
+        body {
+            font-family: garamond, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        .header {
+            background-color: purple;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-size: 1.5rem;
+        }
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+        }
+        h2 {
+            color: purple;
+        }
+        input, button {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid purple;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        button {
+            background-color: purple;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover {
+            background-color: darkorchid;
+        }
+        .status {
+            margin-top: 20px;
+        }
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        .nav-buttons a {
+            display: inline-block;
+            padding: 10px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            text-align: center;
+            color: white;
+            font-weight: bold;
+            background-color: purple;
+        }
+        #map {
+            width: 100%;
+            height: 300px;
+            margin-top: 10px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">Happy Bites</div>
+    <p style="font-size: 1.2rem; color: purple; font-style: italic; text-align: center; margin-top: -2px;">Sharing Food, Spreading Smiles!</p>
+
+    <div class="container">
+        <h2>Welcome, Recipient!</h2>
+
+        <!-- Map for location selection -->
+        <div id="map"></div>
+
+        <h3>Post a Food Request</h3>
+        <form id="requestForm">
+            <input type="hidden" id="latitude" name="latitude" required>
+            <input type="hidden" id="longitude" name="longitude" required>
+
+            <input type="text" id="food_type" name="food_type" placeholder="Food Needed" required>
+            <input type="number" id="quantity" name="quantity" placeholder="Quantity" required>
+            <input type="text" id="address" name="address" placeholder="Enter Address" required>
+
+            <button type="submit">Post Request</button>
+        </form>
+
+        <div class="status">
+            <h3>Request Status</h3>
+            {% if food_requests %}
+            <ul id="statusList">
+                {% for request in food_requests %}
+                <li>
+                    {{ request.food_type }} - Quantity: {{ request.quantity }} 
+                    (Status: {{ request.status }})
+                    {% if request.status == "matched" %}
+                    - Matched with donor!
+                    {% elif request.status == "pending" %}
+                    - ⏳ Waiting for match...
+                    {% endif %}
+                </li>
+                {% endfor %}
+            </ul>
+            {% else %}
+            <p>No requests yet. Post your first request above!</p>
+            {% endif %}
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div class="nav-buttons">
+            <a href="{{ url_for('recipient_profile') }}">View Profile</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+    </div>
+
+    <script>
+        // Initialize the map
+        let map = L.map('map').setView([10.8505, 76.2711], 7); // Default to Kerala
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(map);
+
+        // Add a draggable marker
+        let marker = L.marker([10.8505, 76.2711], { draggable: true }).addTo(map);
+
+        // Try to get user's geolocation
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(function (position) {
+                let lat = position.coords.latitude;
+                let lng = position.coords.longitude;
+                map.setView([lat, lng], 13);
+                marker.setLatLng([lat, lng]);
+                document.getElementById('latitude').value = lat;
+                document.getElementById('longitude').value = lng;
+            });
+        }
+
+        // Update location on map click
+        map.on('click', function (e) {
+            let lat = e.latlng.lat;
+            let lng = e.latlng.lng;
+            marker.setLatLng([lat, lng]);
+            document.getElementById('latitude').value = lat;
+            document.getElementById('longitude').value = lng;
+        });
+
+        // Update inputs when marker is dragged
+        marker.on('dragend', function () {
+            let lat = marker.getLatLng().lat;
+            let lng = marker.getLatLng().lng;
+            document.getElementById('latitude').value = lat;
+            document.getElementById('longitude').value = lng;
+        });
+
+        // Handle form submission using fetch()
+        document.getElementById("requestForm").addEventListener("submit", function(event) {
+            event.preventDefault(); // Prevent page reload
+
+            const requestData = {
+                food_type: document.getElementById("food_type").value,
+                quantity: parseInt(document.getElementById("quantity").value),
+                address: document.getElementById("address").value,
+                latitude: parseFloat(document.getElementById("latitude").value),
+                longitude: parseFloat(document.getElementById("longitude").value)
+            };
+
+            fetch("http://127.0.0.1:5000/post_request", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(requestData)
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.error) {
+                    alert(`❌ Error: ${data.error}`);
+                } else {
+                    alert("✅ Request successfully created!");
+                    document.getElementById("requestForm").reset();
+                }
+            })
+            .catch(error => {
+                console.error("Error:", error);
+                alert("❌ Server error. Please try again later.");
+            });
+        });
+    </script>
+</body>
+</html>

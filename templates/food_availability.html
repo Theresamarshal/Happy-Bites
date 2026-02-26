@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post Food Availability</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f9fa;
+            background: url("{{ url_for('static', filename='images/repic.jpg') }}") no-repeat center center fixed;
+            background-size: cover;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 400px;
+        }
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 10px;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .phone-input {
+            display: flex;
+            align-items: center;
+        }
+        .phone-input select {
+            width: 20%;
+            margin-right: 5px;
+        }
+        button {
+            background-color: #28a745;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 15px;
+            width: 100%;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+        .alert {
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+        }
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+            border-color: #c3e6cb;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Post Food Availability</h2>
+        <form method="POST">
+            <label for="donor-name">Donor Name*</label>
+            <input type="text" id="donor-name" name="donor_name" required>
+
+            <label for="email">Email Address*</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="phone">Phone*</label>
+            <div class="phone-input">
+                <select name="country_code">
+                    <option value="+91">+91</option>
+                    <option value="+1">+1</option>
+                </select>
+                <input type="tel" id="phone" name="phone" placeholder="WhatsApp Number" required>
+            </div>
+
+            <label for="food-type">Food Type*</label>
+            <select id="food-type" name="food_type" required>
+                <option value="Cooked">Cooked</option>
+                <option value="Packed">Packed</option>
+                <option value="Raw">Raw</option>
+                <option value="Bakery">Bakery</option>
+            </select>
+
+            <label for="food-count">Food Quantity*</label>
+            <input type="number" id="food-count" name="food_count" min="1" required>
+
+            <label for="pickup-location">Pickup Location*</label>
+            <textarea id="pickup-location" name="pickup_location" rows="3" required></textarea>
+
+            <label for="expiry-time">Food Expiry Time*</label>
+            <input type="datetime-local" id="expiry-time" name="expiry_time" required>
+
+            <label for="special-instructions">Special Instructions (optional)</label>
+            <textarea id="special-instructions" name="special_instructions" rows="2"></textarea>
+
+            <button type="submit">Post Availability</button>
+        </form>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
+
+</body>
+</html>

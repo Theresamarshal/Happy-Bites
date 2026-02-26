@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Get Involved - Happy Bites</title>
+    <style>
+        body {
+            font-family: Garamond, serif;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f8f8;
+        }
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 50px;
+            background-color: white;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        nav a {
+            margin: 0 15px;
+            text-decoration: none;
+            color: black;
+            font-weight: bold;
+        }
+        .container {
+            max-width: 900px;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+        h1 {
+            font-size: 2.5rem;
+            color: purple;
+        }
+        p {
+            font-size: 1.2rem;
+            color: #444;
+            line-height: 1.6;
+        }
+        .buttons {
+            margin-top: 20px;
+        }
+        .buttons a {
+            text-decoration: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            display: inline-block;
+            margin: 10px;
+        }
+        .btn-primary {
+            background-color: purple;
+            color: white;
+            font-weight: bold;
+        }
+        .btn-secondary {
+            border: 2px solid purple;
+            color: purple;
+            font-weight: bold;
+        }
+
+        /* FAQ Section */
+        .faq-container {
+            margin-top: 40px;
+            text-align: left;
+        }
+        .faq-item {
+            background: white;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        .faq-question {
+            padding: 15px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .faq-answer {
+            display: none;
+            padding: 15px;
+            font-size: 1rem;
+            color: #444;
+            border-top: 1px solid #ddd;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Happy Bites</h1>
+ 
+</header>
+
+<section class="container">
+    <h1>Join Our Community Today</h1>
+    <p>Discover how you can make a difference by becoming a donor, recipient, or volunteer. Your involvement helps reduce food waste and supports those in need.</p>
+    <!-- FAQ Section -->
+    <div class="faq-container">
+        <h2>Frequently Asked Questions</h2>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(0)">
+                How can I become a donor? <span>+</span>
+            </div>
+            <div class="faq-answer">
+                You can become a donor by registering on our platform, listing surplus food, and scheduling a pickup for volunteers.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(1)">
+                What is the process for recipients? <span>+</span>
+            </div>
+            <div class="faq-answer">
+                Recipients can sign up on our website, browse available food donations, and request a pickup or delivery.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(2)">
+                How do I volunteer? <span>+</span>
+            </div>
+            <div class="faq-answer">
+                You can sign up as a volunteer, receive task notifications, and help deliver food to those in need.
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    function toggleFAQ(index) {
+        const answers = document.querySelectorAll(".faq-answer");
+        const questions = document.querySelectorAll(".faq-question span");
+
+        if (answers[index].style.display === "block") {
+            answers[index].style.display = "none";
+            questions[index].textContent = "+";
+        } else {
+            answers[index].style.display = "block";
+            questions[index].textContent = "-";
+        }
+    }
+</script>
+
+</body>
+</html>

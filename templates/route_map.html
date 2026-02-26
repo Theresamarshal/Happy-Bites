@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Route Finder & Volunteer Tracking</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <style>
+        #map { height: 500px; width: 100%; }
+    </style>
+</head>
+<body>
+    <h1>Find Shortest Route & Track Volunteer</h1>
+    <div id="map"></div>
+    <p>Status: <span id="status">Waiting for update...</span></p>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.4.1/socket.io.js"></script>
+    <script>
+        let map = L.map("map").setView([20.5937, 78.9629], 5);
+        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+            attribution: "© OpenStreetMap contributors"
+        }).addTo(map);
+
+        let donorMarker, recipientMarker, volunteerMarker;
+        const socket = io("http://127.0.0.1:5000");
+
+        fetch("/get_locations")
+        .then(response => response.json())
+        .then(data => {
+            const donor = data.donor;
+            const recipient = data.recipient;
+
+            donorMarker = L.marker([donor.lat, donor.lon]).addTo(map).bindPopup("Donor").openPopup();
+            recipientMarker = L.marker([recipient.lat, recipient.lon]).addTo(map).bindPopup("Recipient");
+
+            // Request route
+            fetch(`/get_route?donor_lat=${donor.lat}&donor_lon=${donor.lon}&rec_lat=${recipient.lat}&rec_lon=${recipient.lon}`)
+            .then(response => response.json())
+            .then(routeData => {
+                let route = routeData.features[0].geometry.coordinates;
+                let polyline = L.polyline(route.map(coord => [coord[1], coord[0]]), { color: 'blue' }).addTo(map);
+                map.fitBounds(polyline.getBounds());
+            });
+        });
+
+        socket.on("location_update", function(data) {
+            let position = [data.lat, data.lon];
+            document.getElementById("status").innerText = "Volunteer is on the way";
+
+            if (volunteerMarker) {
+                volunteerMarker.setLatLng(position);
+            } else {
+                volunteerMarker = L.marker(position).addTo(map).bindPopup("Volunteer").openPopup();
+            }
+        });
+
+        socket.on("delivery_status", function(status) {
+            document.getElementById("status").innerText = status;
+        });
+    </script>
+</body>
+</html>

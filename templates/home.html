@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Bites</title>
+    <style>
+        body {
+            font-family: Garamond;
+            text-align: center;
+        }
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 50px;
+	   color:purple;
+        }
+        nav a {
+            margin: 0 15px;
+            text-decoration: none;
+            color: purple;
+            font-weight: bold;
+        }
+        .hero {
+            padding: 50px;
+        }
+        .hero h1 {
+            font-size: 2rem;
+        }
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: auto;
+        }
+        .buttons {
+            margin-top: 20px;
+        }
+        .buttons a {
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            display: inline-block;
+            margin: 10px;
+        }
+        .btn-primary {
+            background-color: purple;
+            color: white;
+        }
+        .btn-secondary {
+            border: 2px solid purple;
+            color: purple;
+        }
+.hero-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+.discover {
+            padding: 50px 20px;
+            text-align: center;
+            background-color: white;
+        }
+        .discover h1 {
+            font-size: 3rem;
+            color: black;
+	   font-weight:bold;
+            margin-bottom: 10px;
+        }
+        .discover p {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: auto;
+            color: #444;
+        }
+        .discover-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+}
+        .discover-box {
+            max-width: 300px;
+            text-align: center;
+        }
+        .discover-box i {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+        .discover-box h3 {
+            font-size: 2rem;
+            color: black;
+        }
+        .discover-box p {
+            font-size: 1rem;
+            color: #444;
+        }
+
+.process {
+    text-align: center;
+    padding: 50px;
+}
+
+.process-text {
+    max-width: 800px;
+    margin: 0 auto 30px;
+}
+
+.process-text h2 {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.process-text p {
+    font-size: 1.2rem;
+    color: #666;
+}
+
+/* FLEXBOX to align images in a row */
+.process-steps {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap; /* Ensures responsiveness on small screens */
+}
+
+.step {
+    text-align: center;
+    width: 30%; /* Ensures three items fit in a row */
+    min-width: 250px; /* Prevents shrinking too much on small screens */
+}
+
+.step img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.step h3 {
+    margin-top: 15px;
+    font-size: 1.5rem;
+}
+.step p {
+    font-size: 1rem;
+    color: #444;
+    padding: 10px;
+}
+
+.btn-primary {
+    background-color:white;
+    color: purple;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-size: 1rem;
+    font-weight: bold;
+    display: inline-block;
+    margin-top: 10px;
+    border: 2px solid purple;
+    transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+    background-color: purple;
+    color: white;
+}
+.btn-primary:hover {
+    background-color: purple;
+    color: white;
+}
+
+    </style>
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+<header>
+    <div>
+        <h1>Happy Bites</h1>
+        <p style="font-size: 1.2rem; color: purple; font-style: italic; margin-top: -10px;">Sharing Food, Spreading Smiles</p>
+    </div>
+    <nav>
+        <a href="{{ url_for('aboutus') }}">About Us</a>
+        <a href="{{ url_for('getinvolved') }}">Get Involved</a>
+        <a href="{{ url_for('contactus') }}">Contact Us</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1><em>Connecting</em> Donors, <em>Reducing</em> Waste, <em>Feeding</em> Communities</h1>
+    <p>Happy Bites is dedicated to minimizing food waste by efficiently connecting food donors with individuals and organizations in need. Join us in our mission to create a sustainable and supportive community.</p>
+    <div class="buttons">
+    
+        <a href="{{ url_for('getinvolved') }}" class="btn-secondary">Get Involved</a>
+    </div>
+ <div class="hero-image">
+    <img src="{{ url_for('static', filename='images/hero.jpg') }}" alt="Food Donation">
+
+
+    </div>
+
+</section>
+<section class="discover">
+    <h1>Discover Happy Bites</h1>
+    <p>Founded in 2025, Happy Bites aims to tackle food waste while supporting those in need. Our mission is to create a sustainable community focused on alleviating hunger through efficient food redistribution.</p>
+
+    <div class="discover-container">
+        <div class="discover-box">
+            <i class="fas fa-history"></i>
+            <h3>Our History</h3>
+            <p>Happy Bites began as a small community initiative in 2025, rapidly  to connect donors, recipients, and volunteers across various regions. Our journey reflects our commitment to reducing food waste.</p>
+        </div>
+        
+        <div class="discover-box">
+            <i class="fas fa-bullseye"></i>
+            <h3>Our Mission</h3>
+            <p>We strive to reduce food waste by facilitating the transfer of surplus food from donors to those in need. Our mission fosters a supportive community dedicated to alleviating hunger and promoting sustainability.</p>
+        </div>
+        
+        <div class="discover-box">
+            <i class="fas fa-handshake"></i>
+            <h3>Our Values</h3>
+            <p>At Happy Bites, we believe in Sustainability, Community Engagement, Transparency, Collaboration, and Compassion. These values guide our actions and shape our commitment to making a positive impact.</p>
+        </div>
+    </div>
+<section class="process">
+    <div class="process-text">
+        <h2>Our Simple Process: Donation to Delivery in Three Easy Steps</h2>
+        <p>Happy Bites makes food redistribution easy and efficient. Our platform connects donors with surplus food to recipients in need, with the help of dedicated volunteers. Here’s how it works: donors list food, recipients request items, and volunteers participate in the delivery process. We ensure a seamless experience for everyone involved.</p>
+    </div>
+    <div class="process-steps">
+	<div class="step">
+        <img src="{{ url_for('static', filename='images/chef.jpg') }}" alt="Chef preparing food">
+
+	 <h3>Step 1: Food Donation</h3>
+            <p>Donors, such as restaurants and grocery stores, list their surplus food items on the Happy Bites platform. This includes details about the food type, quantity, and expiration date, ensuring transparency.</p>
+            <a href="{{ url_for('donors_page') }}" class="btn-primary">Learn More</a>
+
+</div>
+<div class="step">
+    <img src="{{ url_for('static', filename='images/request.jpg') }}" alt="Woman requesting food online">
+<h3>Step 2: Request Food</h3>
+            <p>Recipients, including shelters and community centers, browse the available food listings and request the items they need. Our platform ensures that food reaches those who can benefit from it most.</p>
+            <a href="{{ url_for('recisignup') }}" class="btn-primary">Learn More</a>
+
+</div>
+<div class="step">
+    <img src="{{ url_for('static', filename='images/delivery.jpg') }}" alt="Volunteers delivering food">
+
+<h3>Step 3: Delivery</h3>
+            <p>Our dedicated volunteers pick up the donated food and deliver it to the recipients. We ensure timely and safe delivery, maintaining the quality and freshness of the food throughout the process.</p>
+            <a href="{{ url_for('delivery') }}" class="btn-primary">Learn More</a>
+</div>
+    </div>
+
+</section>
+
+</body>
+</html>

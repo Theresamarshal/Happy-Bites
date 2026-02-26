@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shortest Path Finder</title>
+
+    <!-- Leaflet CSS (Stable CDN) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" />
+
+    <style>
+        #map {
+    height: 500px;  
+    width: 90%;     
+    margin: auto;   
+    border: 2px solid #ccc;  
+    border-radius: 10px; 
+}
+
+        #status, #distance {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        .controls {
+            margin: 10px;
+            padding: 10px;
+            background: #f9f9f9;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Click on the map to select start & end points</h2>
+
+    <div class="controls">
+        <label for="algorithm">Choose Algorithm:</label>
+        <select id="algorithm">
+            <option value="dijkstra">Dijkstra</option>
+            <option value="astar">A*</option>
+            <option value="bellman">Bellman-Ford</option>
+        </select>
+        <button onclick="findShortestPath()">Find Shortest Path</button>
+        <button onclick="resetMap()">Reset</button>
+    </div>
+
+    <div id="map"></div>
+    <p id="status"></p>
+    <p id="distance"></p>
+
+    <!-- Leaflet JS (Stable CDN) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+
+    <script>
+        window.onload = function () {
+            var map = L.map('map').setView([8.5241, 76.9366], 13); // Centered in Thiruvananthapuram (TVM)
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '© OpenStreetMap contributors'
+            }).addTo(map);
+
+            var startMarker, endMarker, pathLine;
+            var startLat, startLon, endLat, endLon;
+
+            function onMapClick(e) {
+                if (!startMarker) {
+                    startLat = e.latlng.lat;
+                    startLon = e.latlng.lng;
+                    startMarker = L.marker([startLat, startLon], { draggable: true })
+                        .addTo(map)
+                        .bindPopup("Start")
+                        .openPopup();
+                    startMarker.on('dragend', function (e) {
+                        startLat = e.target.getLatLng().lat;
+                        startLon = e.target.getLatLng().lng;
+                    });
+                } else if (!endMarker) {
+                    endLat = e.latlng.lat;
+                    endLon = e.latlng.lng;
+                    endMarker = L.marker([endLat, endLon], { draggable: true })
+                        .addTo(map)
+                        .bindPopup("End")
+                        .openPopup();
+                    endMarker.on('dragend', function (e) {
+                        endLat = e.target.getLatLng().lat;
+                        endLon = e.target.getLatLng().lng;
+                    });
+                }
+            }
+
+            map.on('click', onMapClick);
+
+            function findShortestPath() {
+                if (!startMarker || !endMarker) {
+                    alert("Please select both start and end points.");
+                    return;
+                }
+                if (pathLine) {
+                    map.removeLayer(pathLine);
+                    pathLine = null;
+                }
+
+                document.getElementById("distance").innerHTML = "";
+                document.getElementById("status").innerHTML = "Calculating shortest path...";
+
+                var algorithm = document.getElementById("algorithm").value;
+                fetch("/shortest_path", {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ 
+                        start_lat: startLat, 
+                        start_lon: startLon, 
+                        end_lat: endLat, 
+                        end_lon: endLon,
+                        algorithm: algorithm
+                    })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    console.log("Backend response:", data);
+                    if (!data.path || data.path.length === 0) {
+                        document.getElementById("status").innerHTML = "No route found.";
+                        return;
+                    }
+
+                    document.getElementById("status").innerHTML = "";
+                    var pathCoordinates = data.path.map(coord => [coord[0], coord[1]]);
+                    var distance = data.distance.toFixed(2);
+
+                    if (pathLine) {
+                        map.removeLayer(pathLine);
+                    }
+
+                    // Draw the path on the map
+                    pathLine = L.polyline(pathCoordinates, { color: 'blue', weight: 5 }).addTo(map);
+                    document.getElementById("distance").innerHTML = "Shortest Distance: " + distance + " km";
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    document.getElementById("status").innerHTML = "Error calculating path.";
+                });
+            }
+
+            function resetMap() {
+                if (startMarker) map.removeLayer(startMarker);
+                if (endMarker) map.removeLayer(endMarker);
+                if (pathLine) map.removeLayer(pathLine);
+                
+                startMarker = endMarker = pathLine = null;
+                document.getElementById("distance").innerHTML = "";
+                document.getElementById("status").innerHTML = "";
+            }
+
+            // Expose functions globally
+            window.findShortestPath = findShortestPath;
+            window.resetMap = resetMap;
+        };
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Request Food</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Arial', sans-serif; background-color: #f8f9fa; color: #333; padding: 20px; }
+        h2 { text-align: center; color: #007bff; margin-bottom: 20px; font-size: 2rem; }
+        form { background-color: #fff; padding: 30px; border-radius: 10px; border: 3px solid #007bff;
+               box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); max-width: 800px; margin: 0 auto; }
+        .form-group { margin-bottom: 20px; }
+        label { font-weight: bold; color: #007bff; display: block; margin-bottom: 8px; font-size: 1rem; }
+        input, select, textarea { width: 100%; padding: 12px; margin-top: 8px; border-radius: 8px; border: 2px solid #ccc; font-size: 1rem; }
+        textarea { resize: vertical; min-height: 100px; }
+        input:focus, select:focus, textarea:focus { outline: none; border-color: #007bff; box-shadow: 0 0 5px rgba(0, 123, 255, 0.5); }
+        button { background-color: #28a745; color: white; padding: 15px 20px; border: 2px solid #218838;
+                 border-radius: 8px; font-size: 1.1rem; cursor: pointer; width: 100%; margin-top: 10px; }
+        button:hover { background-color: #218838; }
+        button:disabled { background-color: #ccc; cursor: not-allowed; }
+        #map { height: 300px; width: 100%; margin-bottom: 20px; border-radius: 8px; border: 2px solid #007bff; }
+        #successMessage { display: none; background-color: #28a745; color: white; padding: 10px; border-radius: 5px;
+                          text-align: center; margin-bottom: 20px; font-size: 1.1rem; }
+        .loading { display: none; text-align: center; color: #007bff; font-weight: bold; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <form id="requestForm">
+            <h2>Request Food</h2>
+
+            <div id="successMessage">Food request submitted successfully!</div>
+
+            <div class="form-group">
+                <label for="name">Name:</label>
+                <input type="text" id="name" placeholder="Enter your name" required autofocus>
+            </div>
+
+            <div class="form-group">
+                <label for="contact">Contact Number:</label>
+                <input type="tel" id="contact" placeholder="Enter your contact number" required>
+            </div>
+
+            <div class="form-group">
+                <label for="quantity">Quantity (Servings/Kg):</label>
+                <input type="number" id="quantity" placeholder="Enter the quantity" required>
+            </div>
+
+            <div class="form-group">
+                <label for="location">Enter Location:</label>
+                <input type="text" id="location" placeholder="Type an address" required>
+                <button type="button" onclick="geocodeLocation()">Find on Map</button>
+            </div>
+
+            <div id="map"></div>
+
+            <input type="hidden" id="latitude">
+            <input type="hidden" id="longitude">
+
+            <div class="form-group">
+                <label for="notes">Additional Notes:</label>
+                <textarea id="notes" placeholder="Any additional information about your request"></textarea>
+            </div>
+
+            <div class="loading" id="loading">Submitting your request...</div>
+            <button type="submit" id="submitButton">Request Food</button>
+        </form>
+    </div>
+
+    <script>
+        const keralaCenter = [10.8505, 76.2711];
+        let map = L.map('map').setView(keralaCenter, 8);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap contributors'
+        }).addTo(map);
+
+        let marker;
+
+        function geocodeLocation() {
+            let location = $("#location").val();
+            if (!location) {
+                alert("Please enter a location!");
+                return;
+            }
+
+            $.get(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(location)}`, function (data) {
+                if (data.length > 0) {
+                    let lat = parseFloat(data[0].lat);
+                    let lon = parseFloat(data[0].lon);
+
+                    if (!marker) {
+                        marker = L.marker([lat, lon]).addTo(map);
+                    } else {
+                        marker.setLatLng([lat, lon]);
+                    }
+
+                    map.setView([lat, lon], 12);
+                    $("#latitude").val(lat);
+                    $("#longitude").val(lon);
+                } else {
+                    alert("Location not found! Try again.");
+                }
+            });
+        }
+
+        $("#requestForm").submit(function (event) {
+            event.preventDefault();
+
+            if (!$("#latitude").val() || !$("#longitude").val()) {
+                alert("Please enter a valid location and find it on the map!");
+                return;
+            }
+
+            $("#loading").show();
+            $("#submitButton").prop("disabled", true);
+
+            let requestData = {
+                name: $("#name").val(),
+                contact: $("#contact").val(),
+                quantity: $("#quantity").val(),
+                latitude: $("#latitude").val(),
+                longitude: $("#longitude").val(),
+                location: $("#location").val(),
+                notes: $("#notes").val(),
+                status: "pending",
+                request_time: new Date().toISOString()  // ✅ Capture request time automatically
+            };
+
+            $.ajax({
+                url: "/request_food",
+                type: "POST",
+                contentType: "application/json",
+                data: JSON.stringify(requestData),
+                success: function (response) {
+                    $("#successMessage").show();
+                    $("#requestForm")[0].reset();
+                    $("#loading").hide();
+                    $("#submitButton").prop("disabled", false);
+                },
+                error: function (xhr, status, error) {
+                    let errorMessage = xhr.responseJSON?.message || "An error occurred. Please try again.";
+                    alert("Error: " + errorMessage);
+                    $("#loading").hide();
+                    $("#submitButton").prop("disabled", false);
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

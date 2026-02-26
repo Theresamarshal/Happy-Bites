@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Food Availability</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f9fa;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center; /* Center horizontally */
+            align-items: flex-start; /* Align items to the top */
+            min-height: 100vh; /* Ensure full viewport height */
+        }
+
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 80%; /* Occupy most of the width */
+            max-width: 900px; /* Set a maximum width */
+            margin-top: 20px; /* Add some top margin */
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .food-item {
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+        }
+
+        .food-item h3 {
+            margin-top: 0;
+        }
+
+        .food-item p {
+            margin-bottom: 5px;
+        }
+
+        .no-items {
+            text-align: center;
+            font-style: italic;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Food Availability</h2>
+
+        {% if food_items %}
+            {% for item in food_items %}
+                <div class="food-item">
+                    <h3>{{ item.food_name }}</h3>
+                    <p><strong>Donor:</strong> {{ item.donor_name }}</p>
+                    <p><strong>Email:</strong> {{ item.email }}</p>
+                    <p><strong>Phone:</strong> {{ item.phone }}</p>
+                    <p><strong>Type:</strong> {{ item.food_type }}</p>
+                    <p><strong>Quantity:</strong> {{ item.food_count }} {{ item.unit }}</p>
+                    <p><strong>Pickup Location:</strong> {{ item.pickup_location }}</p>
+                    <p><strong>Expiry Time:</strong> {{ item.expiry_time }}</p>
+                    <p><strong>Special Instructions:</strong> {{ item.special_instructions or "None" }}</p>
+                    <p><strong>Posted By:</strong> {{ item.posted_by }}</p>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p class="no-items">No food items available yet.</p>
+        {% endif %}
+
+        <a href="{{ url_for('index') }}">Home</a> | <a href="{{ url_for('food_availability') }}">Post Food</a>
+    </div>
+</body>
+</html>

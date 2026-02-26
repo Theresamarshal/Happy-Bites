@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Happy Bites</title>
+    <style>
+        body {
+            font-family: Garamond, serif;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: purple;
+        }
+        .container {
+            max-width: 400px;
+            margin: 50px auto;
+            padding: 20px;
+            border: 2px solid purple;
+            border-radius: 10px;
+            background-color: white;
+            box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        input, select, button {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid purple;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        button {
+            background-color: purple;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover {
+            background-color: darkviolet;
+        }
+        .error-message, .success-message {
+            font-size: 0.9rem;
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        .error-message {
+            color: white;
+            background-color: red;
+        }
+        .success-message {
+            color: white;
+            background-color: green;
+        }
+    </style>
+    
+    <!-- Prevent Browser Caching & Autofill -->
+    <meta http-equiv="cache-control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="pragma" content="no-cache">
+    <meta http-equiv="expires" content="0">
+</head>
+<body>
+
+    <h1>Happy Bites</h1>
+    <div class="container">
+
+        <!-- Signup Form -->
+        <form action="{{ url_for('signup_donor') }}" method="POST" autocomplete="off">
+            <input type="text" name="name" placeholder="Full Name" required autocomplete="new-name">
+            
+            <select name="category" required>
+                <option value="">Select Category</option>
+                <option value="individual">Individual</option>
+                <option value="Restaurant">Restaurant</option>
+                <option value="Organization">Organization</option>
+            </select>
+        
+            <input type="tel" name="contact" placeholder="Contact Number" required autocomplete="new-tel">
+            <input type="email" name="email" placeholder="Email Address" required autocomplete="new-email">
+            <input type="password" name="password" placeholder="Password" required autocomplete="new-password">
+        
+            <button type="submit">Sign Up</button>
+        </form>
+       
+    </div>
+
+</body>
+</html>

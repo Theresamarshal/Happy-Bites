@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donor Profile - Happy Bites</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+    <style>
+        body {
+            font-family: Garamond;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        .header {
+            background-color: purple;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-size: 1.5rem;
+        }
+        .container {
+            max-width: 600px;
+            margin: 20px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        .profile-pic {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: #ddd;
+            display: block;
+            margin: 0 auto 15px;
+            object-fit: cover;
+        }
+        h2 {
+            color: purple;
+        }
+        .info {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+        .info p {
+            font-size: 1.1rem;
+            margin: 5px 0;
+        }
+        .profile-pic-input {
+            display: block;
+            margin: 10px auto;
+        }
+        #map {
+            width: 100%;
+            height: 300px;
+            margin-top: 10px;
+            border-radius: 5px;
+        }
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        .nav-buttons a {
+            display: inline-block;
+            padding: 10px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            text-align: center;
+            color: white;
+            font-weight: bold;
+        }
+        .back-btn {
+            background-color: darkblue;
+        }
+        .logout-btn {
+            background-color: purple;
+        }
+    </style>
+</head>
+<body>
+    <div class="header"> Profile</div>
+    <div class="container">
+        <label for="profilePic">
+            <img id="profileImage" src="default-profile.png" class="profile-pic" alt="Profile Picture">
+        </label>
+        <input type="file" id="profilePic" class="profile-pic-input" accept="image/*">
+
+        <h2 id="donorName">John Doe</h2>
+        <div class="info">
+            <p><strong>Category:</strong> <span id="donorCategory">Individual</span></p>
+            <p><strong>Contact:</strong> <span id="donorPhone">+91 9876543210</span></p>
+            <p><strong>Email:</strong> <span id="donorEmail">donor@example.com</span></p>
+        </div>
+
+        <h3>Your Location</h3>
+        <div id="map"></div>
+
+        <div class="nav-buttons">
+            <a href="donor_dashboard.html" class="back-btn">Back to Dashboard</a>
+            <a href="logout.html" class="logout-btn">Logout</a>
+        </div>
+    </div>
+
+    <script>
+        // Profile Picture Upload
+        document.getElementById("profilePic").addEventListener("change", function(event) {
+            let reader = new FileReader();
+            reader.onload = function() {
+                document.getElementById("profileImage").src = reader.result;
+            }
+            reader.readAsDataURL(event.target.files[0]);
+        });
+
+        // Load Map with Donor's location
+        let map = L.map('map').setView([20.5937, 78.9629], 5); // Default location (India)
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(map);
+
+        let marker = L.marker([20.5937, 78.9629], { draggable: true }).addTo(map);
+
+        marker.on('dragend', function(event) {
+            let position = marker.getLatLng();
+            console.log("New Address Location:", position.lat, position.lng);
+        });
+    </script>
+</body>
+</html>
